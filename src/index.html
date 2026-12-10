@@ -3,46 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow Maromba</title>
+  <title>TaskFlow | Agenda do Maromba</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
-    form { display: flex; gap: 8px; margin-bottom: 16px; }
-    input[type=text] { flex: 1; }
-    li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
-    li.feita span { text-decoration: line-through; color: #888; }
-    li span { flex: 1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f4f6f4; color: #26332b; min-height: 100vh; }
+    .container { width: 90%; max-width: 750px; margin: 60px auto; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { color: #246b45; font-size: 38px; margin-bottom: 8px; }
+    header p { color: #718078; font-size: 15px; }
+
+    .intro { background: linear-gradient(135deg, #246b45, #39865b); color: #fff; border-radius: 14px; padding: 24px 28px; margin-bottom: 24px; box-shadow: 0 5px 25px rgba(36, 107, 69, .25); }
+    .intro h2 { font-size: 20px; margin-bottom: 8px; }
+    .intro p { font-size: 14px; line-height: 1.55; opacity: .92; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chips span { background: rgba(255, 255, 255, .18); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: bold; }
+
+    .task-card { background: #fff; border-radius: 14px; padding: 30px; box-shadow: 0 5px 25px rgba(0, 0, 0, .05); }
+    .task-card h2 { font-size: 22px; margin-bottom: 22px; }
+
+    #form { display: flex; gap: 10px; }
+    #form input { border: 1px solid #dce4de; border-radius: 8px; padding: 14px; font-size: 15px; outline: none; }
+    #form input:focus { border-color: #39865b; }
+    #titulo { flex: 1; }
+    #form button { background: #246b45; color: #fff; border: none; border-radius: 8px; padding: 0 22px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background .2s; }
+    #form button:hover { background: #195536; }
+
+    .info { color: #718078; font-size: 13px; margin: 24px 0 12px; }
+    #lista { list-style: none; }
+    #lista li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #edf0ed; }
+    .texto { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .data { align-self: flex-start; background: #e8f3ec; color: #246b45; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: bold; }
+    li.feita .titulo { text-decoration: line-through; color: #9aa59e; }
+    li.feita .data { background: #f0f2f0; color: #9aa59e; }
+
+    .acoes { display: flex; gap: 8px; }
+    .btn { border: 1px solid transparent; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: bold; cursor: pointer; transition: all .2s; }
+    .btn-concluir { background: #e8f3ec; color: #246b45; border-color: #c8e2d2; }
+    .btn-concluir:hover { background: #246b45; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(36, 107, 69, .25); }
+    .btn-excluir { background: #fff; color: #c0392b; border-color: #f0c9c4; }
+    .btn-excluir:hover { background: #c0392b; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(192, 57, 43, .25); }
+
+    #vazio { text-align: center; color: #9aa59e; font-size: 14px; padding: 25px 0; }
+    footer { text-align: center; color: #9aa59e; font-size: 12px; margin-top: 30px; line-height: 1.8; }
+
+    @media (max-width: 500px) {
+      .container { margin: 30px auto; }
+      .task-card, .intro { padding: 20px; }
+      #form { flex-direction: column; }
+      #form button { padding: 13px; }
+      #lista li { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
-  <h1>TaskFlow</h1>
-  <p>Agenda simples em memória (os dados somem ao recarregar a página).</p>
-  <form id="form">
-    <input id="titulo" type="text" placeholder="Nova tarefa" required>
-    <input id="data" type="date">
-    <button>Adicionar</button>
-  </form>
-  <ul id="lista"></ul>
+  <main class="container">
+    <header>
+      <h1>TaskFlow</h1>
+      <p>Organize suas tarefas e acompanhe seu progresso.</p>
+    </header>
+
+    <section class="intro">
+      <h2>💪 A agenda do maromba</h2>
+      <p>O TaskFlow foi pensado para quem vive a rotina da academia. Anote seus treinos, horários de refeição,
+        suplementação e metas, marque o que já foi cumprido e mantenha o foco no shape, um dia de cada vez.</p>
+      <div class="chips">
+        <span>🏋️ Treinos</span><span>🍗 Dieta</span><span>💊 Suplementos</span><span>🎯 Metas</span>
+      </div>
+    </section>
+
+    <section class="task-card">
+      <h2>Minhas tarefas</h2>
+      <form id="form">
+        <input id="titulo" type="text" placeholder="Ex.: Treino de perna, tomar creatina..." autocomplete="off" required>
+        <input id="data" type="date">
+        <button>Adicionar</button>
+      </form>
+      <div class="info" id="contador"></div>
+      <ul id="lista"></ul>
+      <p id="vazio">Nenhuma tarefa por aqui. Bora adicionar o primeiro treino!</p>
+    </section>
+
+    <footer>
+      <p>TaskFlow — Organização simples para o seu dia.</p>
+      <p>Projeto DevOps e Entregas Contínuas</p>
+    </footer>
+  </main>
 
   <script src="agenda.js"></script>
   <script>
     const agenda = Agenda.createAgenda();
     const lista = document.getElementById('lista');
 
+    function formatarData(iso) {
+      const [ano, mes, dia] = iso.split('-');
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function botao(texto, classe, acao) {
+      const b = document.createElement('button');
+      b.textContent = texto;
+      b.className = 'btn ' + classe;
+      b.onclick = () => { acao(); render(); };
+      return b;
+    }
+
     function render() {
+      const tarefas = agenda.listar();
+      const pendentes = tarefas.filter((t) => !t.concluida).length;
+      document.getElementById('contador').textContent =
+        pendentes === 1 ? '1 tarefa pendente' : `${pendentes} tarefas pendentes`;
+      document.getElementById('vazio').style.display = tarefas.length ? 'none' : 'block';
+
       lista.innerHTML = '';
-      agenda.listar().forEach((t) => {
+      tarefas.forEach((t) => {
         const li = document.createElement('li');
         if (t.concluida) li.className = 'feita';
-        const check = document.createElement('input');
-        check.type = 'checkbox';
-        check.checked = t.concluida;
-        check.onchange = () => { agenda.alternar(t.id); render(); };
-        const texto = document.createElement('span');
-        texto.textContent = (t.data ? t.data + ' — ' : '') + t.titulo;
-        const del = document.createElement('button');
-        del.textContent = 'Excluir';
-        del.onclick = () => { agenda.remover(t.id); render(); };
-        li.append(check, texto, del);
+
+        const texto = document.createElement('div');
+        texto.className = 'texto';
+        const titulo = document.createElement('span');
+        titulo.className = 'titulo';
+        titulo.textContent = t.titulo;
+        texto.append(titulo);
+        if (t.data) {
+          const data = document.createElement('span');
+          data.className = 'data';
+          data.textContent = '📅 ' + formatarData(t.data);
+          texto.append(data);
+        }
+
+        const acoes = document.createElement('div');
+        acoes.className = 'acoes';
+        acoes.append(
+          botao(t.concluida ? '↺ Desfazer' : '✓ Concluir', 'btn-concluir', () => agenda.alternar(t.id)),
+          botao('✕ Excluir', 'btn-excluir', () => agenda.remover(t.id))
+        );
+
+        li.append(texto, acoes);
         lista.append(li);
       });
     }
@@ -51,8 +149,11 @@
       e.preventDefault();
       agenda.adicionar(document.getElementById('titulo').value, document.getElementById('data').value);
       e.target.reset();
+      document.getElementById('titulo').focus();
       render();
     };
+
+    render();
   </script>
 </body>
 </html>
