@@ -3,7 +3,7 @@ const { createAgenda } = require('../src/agenda');
 test('adiciona uma tarefa', () => {
   const agenda = createAgenda();
   agenda.adicionar('Estudar DevOps', '2026-12-10');
-  expect(agenda.listar()).toHaveLength(1);
+  expect(agenda.listar()).toHaveLength(2);
   expect(agenda.listar()[0].titulo).toBe('Estudar DevOps');
 });
 
