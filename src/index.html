@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; margin-bottom: 16px; }
+    input[type=text] { flex: 1; }
+    li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+    li.feita span { text-decoration: line-through; color: #888; }
+    li span { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>TaskFlow</h1>
+  <p>Agenda simples em memória (os dados somem ao recarregar a página).</p>
+  <form id="form">
+    <input id="titulo" type="text" placeholder="Nova tarefa" required>
+    <input id="data" type="date">
+    <button>Adicionar</button>
+  </form>
+  <ul id="lista"></ul>
+
+  <script src="agenda.js"></script>
+  <script>
+    const agenda = Agenda.createAgenda();
+    const lista = document.getElementById('lista');
+
+    function render() {
+      lista.innerHTML = '';
+      agenda.listar().forEach((t) => {
+        const li = document.createElement('li');
+        if (t.concluida) li.className = 'feita';
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.checked = t.concluida;
+        check.onchange = () => { agenda.alternar(t.id); render(); };
+        const texto = document.createElement('span');
+        texto.textContent = (t.data ? t.data + ' — ' : '') + t.titulo;
+        const del = document.createElement('button');
+        del.textContent = 'Excluir';
+        del.onclick = () => { agenda.remover(t.id); render(); };
+        li.append(check, texto, del);
+        lista.append(li);
+      });
+    }
+
+    document.getElementById('form').onsubmit = (e) => {
+      e.preventDefault();
+      agenda.adicionar(document.getElementById('titulo').value, document.getElementById('data').value);
+      e.target.reset();
+      render();
+    };
+  </script>
+</body>
+</html>
